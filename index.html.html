@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>有个问题想问你</title>
+    <style>
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: #ffe6e6; font-family: 'Arial', sans-serif; overflow: hidden; }
+        
+        /* 提问主界面 */
+        .main-box { text-align: center; background: white; padding: 40px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); position: relative; }
+        .main-box h2 { margin-bottom: 30px; color: #333; }
+        button { padding: 10px 30px; border: none; border-radius: 20px; font-size: 16px; cursor: pointer; transition: 0.3s; margin: 0 10px; }
+        #yesBtn { background: #ff4d4d; color: white; }
+        #yesBtn:hover { background: #e60000; transform: scale(1.1); }
+        #noBtn { background: #ccc; color: #333; position: absolute; transition: all 0.2s ease; }
+
+        /* 爱心成功页面 */
+        .heart-page { display: none; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .heart { width: 100px; height: 100px; background: #ff4d4d; position: relative; transform: rotate(45deg); animation: beat 1s infinite; }
+        .heart:before, .heart:after { content: ""; width: 100px; height: 100px; background: #ff4d4d; border-radius: 50%; position: absolute; }
+        .heart:before { top: -50px; left: 0; }
+        .heart:after { left: -50px; top: 0; }
+        .heart-text { margin-top: 60px; font-size: 24px; color: #ff4d4d; font-weight: bold; }
+
+        @keyframes beat {
+            0%, 100% { transform: rotate(45deg) scale(1); }
+            50% { transform: rotate(45deg) scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 提问部分 -->
+    <div class="main-box">
+        <h2>做我女朋友好吗？</h2>
+        <button id="yesBtn">愿意</button>
+        <button id="noBtn">不愿意</button>
+    </div>
+
+    <!-- 成功后的爱心页面 -->
+    <div class="heart-page">
+        <div class="heart"></div>
+        <div class="heart-text">太好了！余生有你✨</div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainBox = document.querySelector('.main-box');
+        const heartPage = document.querySelector('.heart-page');
+
+        // 愿意按钮：切换爱心页面
+        yesBtn.onclick = () => {
+            mainBox.style.display = 'none';
+            heartPage.style.display = 'flex';
+        }
+
+        // 不愿意按钮：鼠标靠近就乱跑（兼容手机端触摸）
+        const runAway = () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 100;
+            let randomX = Math.floor(Math.random() * maxX);
+            let randomY = Math.floor(Math.random() * maxY);
+            noBtn.style.position = 'fixed'; // 使用 fixed 确保在屏幕内绝对移动
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        };
+
+        noBtn.onmouseover = runAway;
+        noBtn.ontouchstart = runAway; // 兼容手机点击
+    </script>
+</body>
+</html>
